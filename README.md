@@ -1,6 +1,6 @@
 # Halfcycle
 
-**Your coding agents are the engineers. Halfcycle is the rest of the team.**
+**A full software team of AI agents, and the workflow that runs it, inside your own Claude Code or OpenAI Codex.**
 
 ```bash
 npx halfcycle
@@ -14,17 +14,18 @@ That is the whole install. One command, in the repo you want to work in.
 
 ## What it is
 
-Good software gets built by several people doing different jobs. Somebody decides what is being built. Somebody decides how it fits together. Somebody cuts it into pieces small enough to finish. Somebody else checks the work, because whoever did it is the worst judge of it. And somebody writes the code.
+Good software gets built by several people doing different jobs. Somebody works out what is being built and asks the questions nobody thought to ask. Somebody decides how it fits together. Somebody cuts it into pieces small enough to finish. Somebody writes the code. And somebody else checks the work, because whoever did it is the worst judge of it.
 
-AI gave everybody that last one. Halfcycle is the other four, running inside your own Claude Code or Codex.
+Halfcycle gives you all of them, as AI agents running inside your own Claude Code or Codex, on your own account. You stay the product owner: it scopes, designs and builds, and you approve the plan and sign off each phase.
 
 | | |
 |---|---|
-| **A product owner** | Drafts what you are building, then argues with it. One question at a time, ordered so nothing gets asked before the thing it depends on, each with a recommended answer and the reasoning. Facts it can resolve, it resolves and shows you. Decisions only you can make, it actually asks, and it records the options you rejected so nobody reopens them in month three. |
+| **An analyst** | Drafts what you are building, then argues with it. One question at a time, ordered so nothing gets asked before the thing it depends on, each with a recommended answer and the reasoning. Facts it can resolve, it resolves and shows you. Decisions only you can make, it actually asks, and it records the options you rejected so nobody reopens them in month three. |
 | **An architect** | Works out how the pieces fit, draws the diagram, and pulls out the rules your system must never break so later work cites them instead of quietly reinventing them. The diagram and the prose have to agree. |
-| **A planner** | Cuts the work into pieces that can actually ship, rather than a plan for the whole product that stops being true in week two. Anything it assumed rather than checked gets labelled as assumed, so it cannot travel downstream wearing the same voice as verified fact. |
-| **A reviewer** | Reads it all back before any detailed design starts, decides whether it is ready, and stops you when it is not. Runs in a session that has never seen the work, and after every round of fixes the method sends it to another new one rather than back to the reviewer that asked for them. |
-| **A delivery team** | Runs the build across parallel agents in separate worktrees, with a coordinator holding the graph, gates at every boundary, and checks firing on the real changes. |
+| **A coordinator** | Cuts the work into tasks that can actually ship, orders them by what depends on what, and raises a ticket for each. Anything it assumed rather than checked gets labelled as assumed, so it cannot travel downstream wearing the same voice as verified fact. |
+| **Engineers** | Build in parallel, each in its own worktree, with the coordinator holding the order and checks firing on the real changes. |
+| **Reviewers** | Check every task twice, in sessions that never wrote it, and send it back until nothing is left. The plan gets the same treatment before any detailed design starts: after every round of fixes it goes to a new reviewer, never back to the one that asked for them. |
+| **Testers** | Check that the tests test the right thing, then walk each journey of the phase in the running app, as an agent that built none of it, before you sign the phase off. |
 
 You do not need to know any of the process. You say what you want to build and it takes it from there, telling you what happens next at each step.
 
@@ -190,7 +191,7 @@ Then open the folder in Claude Code and run `/halfcycle-setup`, and answer the q
 
 **Accept the workspace trust prompt when Claude Code shows it.** The install writes a credential helper and a set of hooks that are shell commands, so Claude Code asks before it runs them. It is expected.
 
-**A second prompt follows — it is not the trust prompt again.** After you accept the trust prompt, Claude Code asks whether to use a new MCP server. If halfcycle is the only one listed, the cursor starts on *Continue without using this MCP server*; choose to use the server instead, or Halfcycle will not connect. If several new servers are listed together, halfcycle is already checked — leave it that way.
+**Halfcycle's MCP server is turned on for you.** The install marks it as used, and lets its tools run without asking, in `.claude/settings.local.json`, which stays on this computer and is not committed. So Claude Code does not ask about it. If that file is committed to git, the install leaves it alone and Claude Code asks instead. A second prompt follows the trust prompt — it is not the trust prompt again: Claude Code asks whether to use a new MCP server. If halfcycle is the only one listed, the cursor starts on *Continue without using this MCP server*; choose to use the server instead, or Halfcycle will not connect. If several new servers are listed together, halfcycle is already checked — leave it that way.
 
 **Using Codex?** Open the folder in Codex and trust it when asked. Then approve Halfcycle in `/hooks`: Codex holds each Halfcycle entry back until you do, so until then it works without Halfcycle checking its edits. Then type `$halfcycle-setup` and answer what it asks about your project. One difference today: Codex cannot stop to ask you before a risky step, so Halfcycle holds that step instead and says why.
 
