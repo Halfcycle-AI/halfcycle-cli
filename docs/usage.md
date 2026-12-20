@@ -12,18 +12,15 @@ If you have never run a project this way before, you are not expected to. It is 
 
 ## How it works
 
-Five layers, one direction, a loop at the bottom.
+Six stages, in order. You approve each one before the next begins.
 
-| | | |
-|---|---|---|
-| **L0** | Set up | The context your agents read on every session. Refuses to record a decision with no reason attached. |
-| **L1** | Decide | The product spec, drafted then interrogated, with nothing left hand-waved. |
-| **L2** | Write it down | Architecture, a diagram, and the rules the system must never break, named so later work cites them. Diagram and prose must agree. |
-| **L3** | Slice it | Phases that actually close. Oversized work gets split. Assumptions get labelled as assumptions. |
-| **gate** | | **The readiness audit.** Eight checks over everything decided so far. Your session runs each one against your own repository and Halfcycle judges the answers — the documents this review reads never leave your machine. Too many red is a hard stop. |
-| **L4** | Design it | Feature specs. Every claim about existing code anchored to a real file and line or not asserted. A fresh reviewer that has never seen the spec, never the same one twice. |
-| **L5** | Build it | Ordered work, then coordinator and worker agents in parallel. Checks on the real changes, an anti-tautology pass over the tests, reachability, and a cold walk of the deployed product by somebody who did not build it. |
+| Stage | What happens |
+|---|---|
+| **Set up** | It reads your project and records what your agents need to know, with the reason behind each decision. |
+| **Decide** | It asks you questions until the product is clearly specified, and you approve the spec. |
+| **Design** | It writes down how the system fits together and the rules it must keep. |
+| **Plan** | It splits the work into phases small enough to finish. |
+| **Check** | Before anything is built, it checks that the plan holds together, and stops if it does not. |
+| **Build** | Agents build in parallel. Every change is reviewed and tested, and the finished product is tried the way a user would try it. |
 
-Underneath all five: one authoritative copy of every document, rules referenced by name rather than restated, a deliberate limit on what loads into every session, and gates in both directions at every boundary.
-
-**The method arrives one step at a time.** Nothing dumps fifty pages into your context. The step you are on is fetched when you need it, sized for the moment you are in.
+You do not need to learn any of this. Halfcycle brings in each step when you reach it, sized to the work in front of you.
