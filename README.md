@@ -20,12 +20,12 @@ Halfcycle gives you all of them, as AI agents running inside your own Claude Cod
 
 | | |
 |---|---|
-| **An analyst** | Drafts what you are building, then argues with it. One question at a time, ordered so nothing gets asked before the thing it depends on, each with a recommended answer and the reasoning. Facts it can resolve, it resolves and shows you. Decisions only you can make, it actually asks, and it records the options you rejected so nobody reopens them in month three. |
-| **An architect** | Works out how the pieces fit, draws the diagram, and pulls out the rules your system must never break so later work cites them instead of quietly reinventing them. The diagram and the prose have to agree. |
-| **A coordinator** | Cuts the work into tasks that can actually ship, orders them by what depends on what, and raises a ticket for each. Anything it assumed rather than checked gets labelled as assumed, so it cannot travel downstream wearing the same voice as verified fact. |
-| **Engineers** | Build in parallel, each in its own worktree, with the coordinator holding the order and checks firing on the real changes. |
-| **Reviewers** | Check every task twice, in sessions that never wrote it, and send it back until nothing is left. The plan gets the same treatment before any detailed design starts: after every round of fixes it goes to a new reviewer, never back to the one that asked for them. |
-| **Testers** | Check that the tests test the right thing, then walk each journey of the phase in the running app, as an agent that built none of it, before you sign the phase off. |
+| **An analyst** | Works out what you are building by asking you questions, one at a time, each with a recommended answer. It records what you decided and what you ruled out, so nobody reopens it later. |
+| **An architect** | Works out how the pieces fit together, draws the diagram, and writes down the rules the system has to keep. |
+| **A planner** | Splits the work into tasks small enough to finish, in the order they depend on each other. Anything it assumed rather than checked is marked as an assumption. |
+| **Engineers** | Build the tasks in parallel. |
+| **Reviewers** | Review every task and send it back until it is right. The plan is reviewed too, before any detailed design starts. |
+| **Testers** | Check that the tests test the right thing, then use the running app the way a user would, before you sign the phase off. |
 
 You do not need to know any of the process. You say what you want to build and it takes it from there, telling you what happens next at each step.
 
@@ -150,7 +150,7 @@ This matters enough to be specific about.
 
 **Short excerpts of the code being edited are sent to Halfcycle to run its checks, under the terms you accepted at sign-in.** Our privacy policy, not this paragraph, states how we handle what you send.
 
-**What the readiness audit submits, and what it never carries.** `halfcycle_submit_findings` is how your session sends the audit's answers: a probe's status, a count, a repo-relative path, a short name. Never a file body, a diff or a source excerpt — the wire carries no field for prose, so a path or a name is the most it can carry. What Halfcycle keeps is what your session submitted, the judgement it reached, and which account and machine sign-in the submission came from; the documents themselves never reach it.
+**What the plan check sends.** Before anything is built, your session checks the plan against your own repository and sends Halfcycle short answers: a status, a count, a file path, a name. Never a file body, a diff or a source excerpt. Halfcycle keeps those answers, the judgement it reached, and which account and machine sign-in the submission came from.
 
 **Nothing method-shaped is left behind.** The runbooks, templates and question sets reach the session that asks for them, scoped to the step you are on, and are never at rest in your repository.
 
